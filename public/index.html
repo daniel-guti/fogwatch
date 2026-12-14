@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; connect-src 'self';">
+<title>Fogwatch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" tabindex="0" aria-label="A lighthouse beam sweeping a foggy night sea"></canvas>
+
+<section class="panel" id="welcome">
+  <h1>Fogwatch</h1>
+  <p class="lead">Keep the lighthouse on a foggy night. Your breath aims the beam: breathe in to reach far out to sea, breathe out to sweep the near water. Find the boats lost in the fog, then hold your breath for a moment to flash the lamp and guide them home.</p>
+  <p class="note">Once the round starts you play with your breath alone, no hands needed. You can also blink twice, or press a key, to flash the lamp.</p>
+  <details class="consent" open>
+    <summary>Before you start: what the camera does</summary>
+    <ul>
+      <li>Fogwatch uses your camera only while you play. The light on your camera shows when it is on.</li>
+      <li>The Presage SmartSpectra SDK reads the tiny movement of your chest and belly to follow your breathing, notices when you blink (a double blink can flash the lamp), and estimates your pulse from your face. Presage says this processing happens on your device.</li>
+      <li>Fogwatch does not record, save or upload video, images or vital signs. Your readings are gone when you close it. Only your comfort settings below are kept, on this computer.</li>
+      <li>Fogwatch turns Presage’s optional SDK telemetry off. The SDK still checks the app’s API key with Presage’s servers, and that request is linked to the developer’s account, not to you.</li>
+      <li>This is a game, not a medical device. Don’t use it to check your health. Breathe comfortably, never strain to hold your breath, and stop if you feel dizzy.</li>
+    </ul>
+  </details>
+  <fieldset class="options">
+    <legend>Comfort</legend>
+    <label>Pace
+      <select id="opt-pace">
+        <option value="4">Slow: 4 breaths a minute</option>
+        <option value="5">Gentle: 5 breaths a minute</option>
+        <option value="6">Steady: 6 breaths a minute</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="opt-big"> Larger text</label>
+    <label><input type="checkbox" id="opt-soft"> Soft light (no bright flashes)</label>
+  </fieldset>
+  <div class="actions">
+    <button id="use-camera" class="primary">I agree, use my camera</button>
+    <button id="practice">Practice without a camera</button>
+  </div>
+  <p id="camera-note" class="note"></p>
+  <p id="record-note" class="note" hidden>Developer recording is on: breathing numbers (no video, no images) are saved to the recordings folder for tuning.</p>
+  <p class="note">Practice: hold <kbd>Space</kbd>, a mouse button or your finger to breathe in, and keep holding at the top to flash the lamp; <kbd>F</kbd> or <kbd>Enter</kbd> flash it too.</p>
+</section>
+
+<section class="panel" id="check" hidden>
+  <h2>Let’s find your breath</h2>
+  <video class="me" autoplay muted playsinline></video>
+  <p id="check-hint" class="lead" role="status" aria-live="polite">Starting the camera…</p>
+  <p class="note">Sit back so your face, shoulders and chest show, in front of a light. Loose clothes can hide your breathing: smooth your shirt against you or wear something more fitted. Breathe normally and stay still.</p>
+  <p id="check-signal" class="note"></p>
+  <p id="check-camera" class="note"></p>
+  <div class="actions">
+    <button id="retry" class="primary" hidden>Try again</button>
+    <button id="start-watch" class="primary" disabled>Light the lamp</button>
+    <button id="flip" aria-pressed="false" title="Use this if the beam goes down when you breathe in. Fogwatch also turns it around by itself once it is sure.">Beam moves the wrong way</button>
+    <button id="check-back">Back</button>
+  </div>
+</section>
+
+<section class="panel hud" id="play" hidden>
+  <div class="bar">
+    <span title="Time left">⏱ <b id="hud-time">2:00</b></span>
+    <span title="Points">⛵ <b id="hud-points">0</b> <b id="hud-streak" class="streak"></b></span>
+    <span title="Boats guided home with your signal">Guided <b id="hud-guided">0</b></span>
+    <span class="vitals" title="Breaths a minute (camera)">Breaths/min <b id="hud-breath">–</b></span>
+    <span class="vitals" title="Pulse (camera, median of recent readings)">Pulse <b id="hud-pulse">–</b></span>
+    <span class="vitals" title="How late the camera reports your breath. The boats wait for it.">Camera delay <b id="hud-lag">–</b></span>
+  </div>
+  <p id="hud-cue" class="cue" aria-live="polite">Breathe in</p>
+  <p id="hud-signal" class="signal-tip"></p>
+  <p id="hud-warn" class="warn" role="status"></p>
+  <video class="me mini" autoplay muted playsinline></video>
+  <div id="paused" class="paused" hidden><p id="paused-hint">Waiting for your breathing…</p><button id="paused-retry" class="primary" hidden>Turn the camera on</button></div>
+  <p class="note corner">Esc to stop · <span id="sound-note">Sound on (M)</span></p>
+</section>
+
+<section class="panel" id="end" hidden>
+  <h2 id="end-title">Steady keeper</h2>
+  <p id="end-points" class="lead"></p>
+  <p id="end-guided"></p>
+  <p id="end-calm"></p>
+  <p id="end-streak"></p>
+  <p id="end-rates"></p>
+  <div class="actions">
+    <button id="again" class="primary">Another night</button>
+    <button id="home">Home</button>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
